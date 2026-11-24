@@ -4,7 +4,7 @@ import { portfolio } from "~/data/portfolio";
 const socialLinks = [
   { name: "GitHub", label: portfolio.github.label, href: portfolio.github.href, icon: "github" },
   { name: "LinkedIn", label: "Profil LinkedIn", href: portfolio.linkedin.href, icon: "linkedin" },
-  { name: "Portfolio", label: "haritiana-kely.vercel.app", href: portfolio.website.href, icon: "website" },
+  { name: "Portfolio", label: "haritiana-randria.vercel.app", href: portfolio.website.href, icon: "website" },
 ];
 const { messages } = useLanguage();
 </script>

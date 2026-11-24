@@ -18,7 +18,7 @@ export const portfolio = {
   },
   website: {
     label: "Portfolio",
-    href: "https://haritiana-kely.vercel.app",
+    href: "https://haritiana-randria.vercel.app",
   },
   summary:
     "Développeur full-stack senior avec plus de cinq ans d’expérience dans la conception et le développement d’applications web et mobiles. Spécialisé en Laravel, Vue.js, React et Node.js, j’interviens de la conception des API à la mise en production et pilote plusieurs projets clients en parallèle.",
@@ -113,6 +113,14 @@ export const portfolio = {
       technologies: ["Electron", "Laravel", "Vue.js", "SQLite"],
       image: "/img/works/wipicut.png",
       href: "https://wipicut.com/en",
+    },
+    {
+      title: "Portfolio",
+      description:
+        "Portfolio personnel au style terminal : présentation, projets, parcours et CV téléchargeable, avec animations de saisie et sélecteur de langue.",
+      technologies: ["Nuxt.js", "Vue.js", "TypeScript", "Vercel"],
+      image: "/img/works/image.png",
+      href: "https://haritiana-randria.vercel.app",
     },
   ],
 };
