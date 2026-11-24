@@ -115,6 +115,14 @@ export const portfolio = {
       href: "https://wipicut.com/en",
     },
     {
+      title: "DIA Taxibrousse",
+      description:
+        "Plateforme de réservation qui relie voyageurs et coopératives de taxi-brousse à Madagascar : sièges en temps réel, paiement mobile et billet instantané.",
+      technologies: ["Réservation en ligne", "Paiement mobile", "Transport"],
+      image: "/img/works/dia.png",
+      href: "https://cooperative.109.123.249.69.sslip.io",
+    },
+    {
       title: "Portfolio",
       description:
         "Portfolio personnel au style terminal : présentation, projets, parcours et CV téléchargeable, avec animations de saisie et sélecteur de langue.",

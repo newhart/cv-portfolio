@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { portfolio } from "~/data/portfolio";
 
-const projects = portfolio.projects.slice(0, 3).map((project) => ({
+const projects = portfolio.projects.slice(0, 4).map((project) => ({
   title: project.title,
   description: project.description,
   tags: project.technologies,
@@ -34,7 +34,13 @@ const { messages } = useLanguage();
 <style scoped>
 .works__grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: 1fr;
   gap: var(--space-8);
+}
+
+@media (min-width: 640px) {
+  .works__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 </style>
