@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { portfolio } from "~/data/portfolio";
 
-const featuredTitles = ["Wipicut", "Oxentt Business", "Stay to Stay", "Talenteum"];
+const featuredTitles = ["Wipicut", "Oxentt Business", "Stay to Stay", "Noah Voyages"];
 
 const projects = featuredTitles
   .map((title) => portfolio.projects.find((project) => project.title === title))

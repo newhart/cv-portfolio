@@ -131,6 +131,14 @@ export const portfolio = {
       href: "https://play.google.com/store/apps/details?id=com.mobileOlona.MonApp",
     },
     {
+      title: "Noah Voyages",
+      description:
+        "Plateforme touristique digitale proposant des circuits dans le monde entier, des départs garantis et des offres spéciales pour les voyageurs de France et d’ailleurs.",
+      technologies: ["Tourisme", "Réservation de circuits", "Plateforme web"],
+      image: "/img/works/noah-voyages.png",
+      href: "https://noah-voyages.com",
+    },
+    {
       title: "Portfolio",
       description:
         "Portfolio personnel au style terminal : présentation, projets, parcours et CV téléchargeable, avec animations de saisie et sélecteur de langue.",
