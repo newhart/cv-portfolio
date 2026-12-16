@@ -1,7 +1,12 @@
 <script setup lang="ts">
 import { portfolio } from "~/data/portfolio";
 
-const projects = portfolio.projects.slice(0, 4).map((project) => ({
+const featuredTitles = ["Wipicut", "Oxentt Business", "Stay to Stay", "Talenteum"];
+
+const projects = featuredTitles
+  .map((title) => portfolio.projects.find((project) => project.title === title))
+  .filter((project) => project !== undefined)
+  .map((project) => ({
   title: project.title,
   description: project.description,
   tags: project.technologies,

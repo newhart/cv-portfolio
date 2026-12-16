@@ -123,6 +123,14 @@ export const portfolio = {
       href: "https://cooperative.109.123.249.69.sslip.io",
     },
     {
+      title: "Olona Talents",
+      description:
+        "Application mobile de mise en relation entre talents et recruteurs : profils de compétences, offres d’emploi urgentes, prestations et candidatures.",
+      technologies: ["Application mobile", "Android", "Recrutement"],
+      image: "/img/works/olona.png",
+      href: "https://play.google.com/store/apps/details?id=com.mobileOlona.MonApp",
+    },
+    {
       title: "Portfolio",
       description:
         "Portfolio personnel au style terminal : présentation, projets, parcours et CV téléchargeable, avec animations de saisie et sélecteur de langue.",
