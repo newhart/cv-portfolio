@@ -12,7 +12,17 @@ defineProps<{
 <template>
   <article class="project-card" v-reveal="index">
     <a class="project-card__link" :href="href" target="_blank" rel="noopener noreferrer">
-      <img class="project-card__image" :src="image" :alt="`Aperçu de ${title}`" loading="lazy" />
+      <img
+        class="project-card__image"
+        :src="projectImage(image).src"
+        :srcset="projectImage(image).srcset"
+        sizes="(min-width: 640px) 50vw, 100vw"
+        width="960"
+        height="619"
+        :alt="`Aperçu de ${title}`"
+        loading="lazy"
+        decoding="async"
+      />
       <div class="project-card__content">
         <div class="project-card__top">
           <span class="project-card__index">{{ String(index + 1).padStart(2, "0") }}</span>
@@ -62,8 +72,11 @@ defineProps<{
 .project-card__image {
   display: block;
   width: 100%;
+  height: auto;
   aspect-ratio: 1.55;
   object-fit: cover;
+  object-position: top center;
+  background: var(--color-border);
   border-bottom: 1px solid var(--color-border);
 }
 

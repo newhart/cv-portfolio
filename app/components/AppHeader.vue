@@ -13,6 +13,23 @@ const navLinks = computed(() => [
 const closeMenu = () => {
   isMenuOpen.value = false;
 };
+
+const onKeydown = (event: KeyboardEvent) => {
+  if (event.key === "Escape") closeMenu();
+};
+
+watch(() => route.fullPath, closeMenu);
+
+// Lock page scroll while the mobile menu is open.
+watch(isMenuOpen, (open) => {
+  if (import.meta.client) document.body.style.overflow = open ? "hidden" : "";
+});
+
+onMounted(() => window.addEventListener("keydown", onKeydown));
+onBeforeUnmount(() => {
+  window.removeEventListener("keydown", onKeydown);
+  document.body.style.overflow = "";
+});
 </script>
 
 <template>
@@ -43,7 +60,7 @@ const closeMenu = () => {
         :aria-label="messages.navigation.primary"
       >
         <ul class="nav">
-          <li v-for="link in navLinks" :key="link.href">
+          <li v-for="(link, index) in navLinks" :key="link.href" :style="{ '--i': index }">
             <a
               :href="link.href"
               :aria-current="link.current ? 'page' : undefined"
@@ -54,12 +71,13 @@ const closeMenu = () => {
           </li>
         </ul>
         <label class="sr-only" for="language-select">{{ messages.language }}</label>
-        <select id="language-select" v-model="language" class="language-select">
+        <select id="language-select" v-model="language" class="language-select" :style="{ '--i': navLinks.length }">
           <option value="FR">FR</option>
           <option value="EN">EN</option>
         </select>
       </nav>
     </div>
+    <div class="nav-backdrop" :class="{ 'nav-backdrop--visible': isMenuOpen }" aria-hidden="true" @click="closeMenu" />
   </header>
 </template>
 
@@ -240,43 +258,133 @@ const closeMenu = () => {
   }
 }
 
-@media (max-width: 380px) {
+.nav-backdrop {
+  display: none;
+}
+
+@media (max-width: 899px) {
   .nav-toggle {
     display: flex;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+    margin-right: -0.4rem;
+    border-radius: 4px;
+    transition: background var(--transition-fast);
   }
 
+  .nav-toggle:hover,
+  .nav-toggle[aria-expanded="true"] {
+    background: color-mix(in srgb, var(--color-primary) 14%, transparent);
+  }
+
+  .nav-toggle__bar {
+    width: 20px;
+    transition:
+      transform 0.3s cubic-bezier(0.65, 0, 0.35, 1),
+      opacity 0.2s ease,
+      background 0.2s ease;
+  }
+
+  .nav-toggle[aria-expanded="true"] .nav-toggle__bar {
+    background: var(--color-primary);
+  }
+
+  /* Drop-down panel under the header */
   .nav-wrapper {
-    position: fixed;
-    inset: var(--header-height) 0 0 0;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 1.25rem 10% 1.75rem;
     background: var(--color-bg);
-    display: grid;
-    place-items: center;
-    align-content: center;
-    gap: var(--space-8);
-    transform: translateY(-12px);
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity var(--transition-base), transform var(--transition-base);
+    border-bottom: 1px solid var(--color-border);
+    box-shadow: 0 18px 40px rgb(0 0 0 / 35%);
+    clip-path: inset(0 0 100% 0);
+    visibility: hidden;
+    transition:
+      clip-path 0.4s cubic-bezier(0.65, 0, 0.35, 1),
+      visibility 0s linear 0.4s;
   }
 
   .nav-wrapper--open {
-    opacity: 1;
-    transform: translateY(0);
-    pointer-events: auto;
+    clip-path: inset(0 0 0 0);
+    visibility: visible;
+    transition:
+      clip-path 0.4s cubic-bezier(0.65, 0, 0.35, 1),
+      visibility 0s;
   }
 
   .nav {
     flex-direction: column;
-    align-items: center;
-    gap: var(--space-8);
+    gap: 0;
   }
 
+  /* Links slide in one after another */
+  .nav li,
   .language-select {
-    font-size: 1rem;
+    opacity: 0;
+    transform: translateX(-16px);
+    transition:
+      opacity 0.25s ease,
+      transform 0.25s ease;
+  }
+
+  .nav-wrapper--open .nav li,
+  .nav-wrapper--open .language-select {
+    opacity: 1;
+    transform: translateX(0);
+    transition:
+      opacity 0.35s ease calc(0.12s + var(--i) * 0.06s),
+      transform 0.35s ease calc(0.12s + var(--i) * 0.06s);
   }
 
   .nav a {
-    font-size: 1.1rem;
+    display: flex;
+    width: 100%;
+    padding-block: 0.85rem;
+    font-size: 1rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .nav a::after {
+    display: none;
+  }
+
+  .nav a[aria-current="page"] {
+    color: var(--color-primary);
+  }
+
+  .language-select {
+    align-self: flex-start;
+    margin-top: 1.1rem;
+    padding: 0.4rem 1.6rem 0.4rem 0.6rem;
+    border: 1px solid var(--color-border);
+    font-size: 0.85rem;
+  }
+
+  .nav-backdrop {
+    display: block;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    height: 100vh;
+    z-index: 0;
+    background: rgb(0 0 0 / 55%);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+
+  .nav-backdrop--visible {
+    opacity: 1;
+    pointer-events: auto;
   }
 }
 </style>

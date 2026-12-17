@@ -28,7 +28,12 @@ defineProps<{
       <div class="portfolio-card__preview">
         <img
           class="portfolio-card__image"
-          :src="project.image"
+          :src="projectImage(project.image).src"
+          :srcset="projectImage(project.image).srcset"
+          sizes="(min-width: 900px) 33vw, (min-width: 640px) 50vw, 100vw"
+          width="960"
+          height="619"
+          decoding="async"
           :alt="`Aperçu du projet ${project.title}`"
           loading="lazy"
         />
@@ -107,6 +112,8 @@ defineProps<{
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: top center;
+  background: var(--color-border);
 }
 
 .portfolio-card__technologies {
