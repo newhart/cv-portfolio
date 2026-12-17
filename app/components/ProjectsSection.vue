@@ -1,12 +1,16 @@
 <script setup lang="ts">
 import { portfolio } from "~/data/portfolio";
-const { messages } = useLanguage();
+const { language, messages } = useLanguage();
 
-const projects = computed(() => portfolio.projects.map((project, index) => ({
-  ...project,
-  description: messages.value.projects.descriptions[index] ?? project.description,
-  actions: [] as { label: string; href?: string }[],
-})));
+const projects = computed(() => {
+  const lang = language.value === "EN" ? "EN" : "FR";
+  return portfolio.projects.map((project) => ({
+    ...project,
+    description: project.description[lang],
+    technologies: [...project.technologies[lang]],
+    actions: [] as { label: string; href?: string }[],
+  }));
+});
 </script>
 
 <template>

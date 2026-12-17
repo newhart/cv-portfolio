@@ -3,17 +3,21 @@ import { portfolio } from "~/data/portfolio";
 
 const featuredTitles = ["Wipicut", "Oxentt Business", "Stay to Stay", "Noah Voyages"];
 
-const projects = featuredTitles
-  .map((title) => portfolio.projects.find((project) => project.title === title))
-  .filter((project) => project !== undefined)
-  .map((project) => ({
-  title: project.title,
-  description: project.description,
-  tags: project.technologies,
-  image: project.image,
-  href: project.href,
-}));
-const { messages } = useLanguage();
+const { language, messages } = useLanguage();
+
+const projects = computed(() => {
+  const lang = language.value === "EN" ? "EN" : "FR";
+  return featuredTitles
+    .map((title) => portfolio.projects.find((project) => project.title === title))
+    .filter((project) => project !== undefined)
+    .map((project) => ({
+      title: project.title,
+      description: project.description[lang],
+      tags: [...project.technologies[lang]],
+      image: project.image,
+      href: project.href,
+    }));
+});
 </script>
 
 <template>

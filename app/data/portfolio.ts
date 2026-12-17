@@ -76,73 +76,118 @@ export const portfolio = {
   projects: [
     {
       title: "Mintizy",
-      description:
-        "Solution de gestion de la maintenance qui réunit techniciens, responsables et clients pour réduire les arrêts et automatiser les processus.",
-      technologies: ["Plateforme web", "Maintenance", "Automatisation"],
+      description: {
+        FR: "Solution de gestion de la maintenance qui réunit techniciens, responsables et clients afin de réduire les arrêts et d’automatiser les processus métier.",
+        EN: "Maintenance management platform bringing technicians, managers, and customers together to reduce downtime and automate workflows.",
+      },
+      technologies: {
+        FR: ["Plateforme web", "Maintenance", "Automatisation"],
+        EN: ["Web platform", "Maintenance", "Automation"],
+      },
       image: "/img/works/mintizy.png",
       href: "https://mintizy.com",
     },
     {
       title: "Oxentt Business",
-      description:
-        "Réseau social professionnel B2B pour échanger autour de sujets métier, d’intérêts professionnels et de passions.",
-      technologies: ["Réseau social B2B", "Forum", "Messagerie"],
+      description: {
+        FR: "Réseau social professionnel B2B pour échanger autour de sujets métier, d’intérêts professionnels et de passions.",
+        EN: "B2B professional network for discussions around industries, business interests, and personal passions.",
+      },
+      technologies: {
+        FR: ["Réseau social B2B", "Forum", "Messagerie"],
+        EN: ["B2B social network", "Forum", "Messaging"],
+      },
       image: "/img/works/oxentt.png",
       href: "https://oxentt-business.com",
     },
     {
       title: "Stay to Stay",
-      description:
-        "Plateforme de mise en relation pour l’échange de propriétés, le prêt réciproque et le prêt simple de logements.",
-      technologies: ["Immobilier", "Échange de logements"],
+      description: {
+        FR: "Plateforme de mise en relation pour l’échange de propriétés, le prêt réciproque et le prêt simple de logements.",
+        EN: "Property matching platform for home exchanges, reciprocal stays, and direct property lending.",
+      },
+      technologies: {
+        FR: ["Immobilier", "Échange de logements"],
+        EN: ["Real estate", "Home exchange"],
+      },
       image: "/img/works/stay-to-stay.png",
       href: "https://stay2stayjp.com",
     },
     {
       title: "Talenteum",
-      description:
-        "Plateforme de recrutement à distance qui met en relation les entreprises avec des talents prêts à travailler depuis l’Afrique.",
-      technologies: ["Recrutement", "Travail à distance", "Afrique"],
+      description: {
+        FR: "Plateforme de recrutement à distance qui met en relation les entreprises avec des talents prêts à travailler depuis l’Afrique.",
+        EN: "Remote hiring platform connecting companies with Africa-based, remote-ready talent.",
+      },
+      technologies: {
+        FR: ["Recrutement", "Travail à distance", "Afrique"],
+        EN: ["Recruitment", "Remote work", "Africa"],
+      },
       image: "/img/works/talenteuim.png",
       href: "https://talenteum.com",
     },
     {
       title: "Wipicut",
-      description:
-        "Application desktop d’analyse vidéo sportive, utilisable hors ligne, avec synchronisation SQLite et serveur Node.js local.",
-      technologies: ["Electron", "Laravel", "Vue.js", "SQLite"],
+      description: {
+        FR: "Application desktop d’analyse vidéo sportive, utilisable hors ligne, avec synchronisation SQLite et serveur Node.js local.",
+        EN: "Offline-capable desktop sports video analysis app with SQLite synchronization and a local Node.js server.",
+      },
+      technologies: {
+        FR: ["Electron", "Laravel", "Vue.js", "SQLite"],
+        EN: ["Electron", "Laravel", "Vue.js", "SQLite"],
+      },
       image: "/img/works/wipicut.png",
       href: "https://wipicut.com/en",
     },
     {
       title: "DIA Taxibrousse",
-      description:
-        "Plateforme de réservation qui relie voyageurs et coopératives de taxi-brousse à Madagascar : sièges en temps réel, paiement mobile et billet instantané.",
-      technologies: ["Réservation en ligne", "Paiement mobile", "Transport"],
+      description: {
+        FR: "Plateforme de réservation qui relie voyageurs et coopératives de taxi-brousse à Madagascar : sièges en temps réel, paiement mobile et billet instantané.",
+        EN: "Booking platform connecting travelers with bush-taxi cooperatives across Madagascar: real-time seat availability, mobile payment, and instant tickets.",
+      },
+      technologies: {
+        FR: ["Réservation en ligne", "Paiement mobile", "Transport"],
+        EN: ["Online booking", "Mobile payment", "Transport"],
+      },
       image: "/img/works/dia.png",
       href: "https://cooperative.109.123.249.69.sslip.io",
     },
     {
       title: "Olona Talents",
-      description:
-        "Application mobile de mise en relation entre talents et recruteurs : profils de compétences, offres d’emploi urgentes, prestations et candidatures.",
-      technologies: ["Application mobile", "Android", "Recrutement"],
+      description: {
+        FR: "Application mobile de mise en relation entre talents et recruteurs : profils de compétences, offres d’emploi urgentes, prestations et candidatures.",
+        EN: "Mobile app connecting talent with recruiters: skill profiles, urgent job offers, services, and applications.",
+      },
+      technologies: {
+        FR: ["Application mobile", "Android", "Recrutement"],
+        EN: ["Mobile app", "Android", "Recruitment"],
+      },
       image: "/img/works/olona.png",
       href: "https://play.google.com/store/apps/details?id=com.mobileOlona.MonApp",
     },
     {
       title: "Noah Voyages",
-      description:
-        "Plateforme touristique digitale proposant des circuits dans le monde entier, des départs garantis et des offres spéciales pour les voyageurs de France et d’ailleurs.",
-      technologies: ["Tourisme", "Réservation de circuits", "Plateforme web"],
+      description: {
+        FR: "Plateforme touristique digitale proposant des circuits dans le monde entier, des départs garantis et des offres spéciales pour les voyageurs de France et d’ailleurs.",
+        EN: "Digital travel platform offering tours worldwide, guaranteed departures, and special offers for travelers from France and beyond.",
+      },
+      technologies: {
+        FR: ["Tourisme", "Réservation de circuits", "Plateforme web"],
+        EN: ["Tourism", "Tour booking", "Web platform"],
+      },
       image: "/img/works/noah-voyages.png",
       href: "https://noah-voyages.com",
     },
     {
       title: "Portfolio",
-      description:
-        "Portfolio personnel au style terminal : présentation, projets, parcours et CV téléchargeable, avec animations de saisie et sélecteur de langue.",
-      technologies: ["Nuxt.js", "Vue.js", "TypeScript", "Vercel"],
+      description: {
+        FR: "Portfolio personnel au style terminal : présentation, projets, parcours et CV téléchargeable, avec animations de saisie et sélecteur de langue.",
+        EN: "Terminal-style personal portfolio: introduction, projects, experience, and a downloadable CV, with typing animations and a language switcher.",
+      },
+      technologies: {
+        FR: ["Nuxt.js", "Vue.js", "TypeScript", "Vercel"],
+        EN: ["Nuxt.js", "Vue.js", "TypeScript", "Vercel"],
+      },
       image: "/img/works/image.png",
       href: "https://haritiana-randria.vercel.app",
     },

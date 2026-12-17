@@ -93,13 +93,6 @@ export const translations = {
       title: "/projets",
       subtitle: "Quelques réalisations professionnelles",
       groupTitle: "projets marquants",
-      descriptions: [
-        "Solution de gestion de la maintenance qui réunit techniciens, responsables et clients afin de réduire les arrêts et d’automatiser les processus métier.",
-        "Réseau social professionnel B2B pour échanger autour de sujets métier, d’intérêts professionnels et de passions.",
-        "Plateforme de mise en relation pour l’échange de propriétés, le prêt réciproque et le prêt simple de logements.",
-        "Plateforme de recrutement à distance qui met en relation les entreprises avec des talents prêts à travailler depuis l’Afrique.",
-        "Application desktop d’analyse vidéo sportive, utilisable hors ligne, avec synchronisation SQLite et serveur Node.js local.",
-      ],
     },
     contact: {
       title: "/contact",
@@ -232,13 +225,6 @@ export const translations = {
       title: "/projects",
       subtitle: "Selected professional work",
       groupTitle: "featured projects",
-      descriptions: [
-        "Maintenance management platform bringing technicians, managers, and customers together to reduce downtime and automate workflows.",
-        "B2B professional network for discussions around industries, business interests, and personal passions.",
-        "Property matching platform for home exchanges, reciprocal stays, and direct property lending.",
-        "Remote hiring platform connecting companies with Africa-based, remote-ready talent.",
-        "Offline-capable desktop sports video analysis app with SQLite synchronization and a local Node.js server.",
-      ],
     },
     contact: {
       title: "/contact",
