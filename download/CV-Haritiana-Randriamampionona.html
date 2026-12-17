@@ -217,11 +217,13 @@
     .side-bottom { margin-top: auto; }
     .side-note { margin: 0; color: #b7c0cc; font-size: 6.4pt; line-height: 1.4; }
 
-    .project-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; }
+    .project-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5mm; }
     .project-card {
-      display: block;
-      min-height: 34mm;
-      padding: 3.2mm;
+      display: grid;
+      grid-template-columns: 17mm 1fr;
+      gap: 2.5mm;
+      align-items: start;
+      padding: 2.5mm;
       border: 0.3mm solid var(--line);
       border-radius: 1.4mm;
       background: var(--white);
@@ -229,20 +231,19 @@
       text-decoration: none;
       break-inside: avoid;
     }
-    .project-card:nth-child(5) { grid-column: 1 / -1; min-height: 29mm; }
     .project-image {
       display: block;
-      width: 100%;
-      height: 15mm;
-      margin-bottom: 2mm;
+      width: 17mm;
+      height: 17mm;
       border-radius: 0.8mm;
       object-fit: cover;
+      object-position: top center;
     }
-    .project-card h3 { margin: 0 0 1.5mm; color: var(--ink); font-size: 9pt; line-height: 1.2; }
-    .project-card p { margin: 0; color: #566171; font-size: 7.5pt; line-height: 1.42; }
-    .tech-list { display: flex; flex-wrap: wrap; gap: 1.2mm; margin-top: 2mm; }
+    .project-card h3 { margin: 0 0 1mm; color: var(--ink); font-size: 8.4pt; line-height: 1.2; }
+    .project-card p { margin: 0; color: #566171; font-size: 6.8pt; line-height: 1.38; }
+    .tech-list { display: flex; flex-wrap: wrap; gap: 1mm; margin-top: 1.5mm; }
     .tech-list span {
-      padding: 0.8mm 1.3mm;
+      padding: 0.6mm 1.1mm;
       border: 0.25mm solid #e6d3ec;
       border-radius: 1mm;
       color: #744184;
@@ -458,35 +459,69 @@
       <div class="heading-rule"></div>
 
       <section class="project-grid" aria-label="Projets réalisés">
-        <a class="project-card" href="https://mintizy.com" target="_blank" rel="noopener noreferrer">
-          <img class="project-image" src="../public/img/works/mintizy.png" alt="Capture du site Mintizy">
-          <h3>Mintizy</h3>
-          <p>Plateforme de gestion de la maintenance qui réunit techniciens, responsables et clients afin de réduire les arrêts et d’automatiser les processus métier.</p>
-          <div class="tech-list"><span>Maintenance</span><span>Gestion d’équipe</span><span>Automatisation</span></div>
+        <a class="project-card" href="https://wipicut.com/en" target="_blank" rel="noopener noreferrer">
+          <img class="project-image" src="../public/img/works/wipicut.png" alt="Capture du site Wipicut">
+          <div>
+            <h3>Wipicut</h3>
+            <p>Application desktop d’analyse vidéo sportive utilisable hors ligne, avec synchronisation SQLite et serveur Node.js local.</p>
+            <div class="tech-list"><span>Electron</span><span>Laravel</span><span>Vue.js</span><span>SQLite</span></div>
+          </div>
         </a>
         <a class="project-card" href="https://oxentt-business.com" target="_blank" rel="noopener noreferrer">
           <img class="project-image" src="../public/img/works/oxentt.png" alt="Capture du site Oxentt Business">
-          <h3>Oxentt Business</h3>
-          <p>Réseau social B2B avec authentification, forum, messagerie en temps réel et fonctionnalités de paiement.</p>
-          <div class="tech-list"><span>Laravel</span><span>Vue.js</span><span>WebSocket</span></div>
+          <div>
+            <h3>Oxentt Business</h3>
+            <p>Réseau social B2B avec authentification, forum, messagerie en temps réel et fonctionnalités de paiement.</p>
+            <div class="tech-list"><span>Laravel</span><span>Vue.js</span><span>WebSocket</span></div>
+          </div>
         </a>
         <a class="project-card" href="https://stay2stayjp.com" target="_blank" rel="noopener noreferrer">
           <img class="project-image" src="../public/img/works/stay-to-stay.png" alt="Capture du site Stay to Stay">
-          <h3>Stay to Stay</h3>
-          <p>Plateforme de mise en relation pour l’échange de propriétés, le prêt réciproque et le prêt simple de logements.</p>
-          <div class="tech-list"><span>Immobilier</span><span>Échange de logements</span></div>
+          <div>
+            <h3>Stay to Stay</h3>
+            <p>Plateforme de mise en relation pour l’échange de propriétés, le prêt réciproque et le prêt simple de logements.</p>
+            <div class="tech-list"><span>Immobilier</span><span>Échange de logements</span></div>
+          </div>
+        </a>
+        <a class="project-card" href="https://noah-voyages.com" target="_blank" rel="noopener noreferrer">
+          <img class="project-image" src="../public/img/works/noah-voyages.png" alt="Capture du site Noah Voyages">
+          <div>
+            <h3>Noah Voyages</h3>
+            <p>Plateforme touristique digitale : circuits dans le monde entier, départs garantis et offres spéciales.</p>
+            <div class="tech-list"><span>Tourisme</span><span>Réservation de circuits</span></div>
+          </div>
+        </a>
+        <a class="project-card" href="https://mintizy.com" target="_blank" rel="noopener noreferrer">
+          <img class="project-image" src="../public/img/works/mintizy.png" alt="Capture du site Mintizy">
+          <div>
+            <h3>Mintizy</h3>
+            <p>Gestion de la maintenance qui réunit techniciens, responsables et clients pour réduire les arrêts et automatiser les processus.</p>
+            <div class="tech-list"><span>Maintenance</span><span>Automatisation</span></div>
+          </div>
         </a>
         <a class="project-card" href="https://talenteum.com" target="_blank" rel="noopener noreferrer">
           <img class="project-image" src="../public/img/works/talenteuim.png" alt="Capture du site Talenteum">
-          <h3>Talenteum</h3>
-          <p>Plateforme de recrutement à distance qui met en relation les entreprises avec des talents prêts à travailler depuis l’Afrique.</p>
-          <div class="tech-list"><span>Recrutement</span><span>Travail à distance</span></div>
+          <div>
+            <h3>Talenteum</h3>
+            <p>Recrutement à distance qui met en relation les entreprises avec des talents prêts à travailler depuis l’Afrique.</p>
+            <div class="tech-list"><span>Recrutement</span><span>Travail à distance</span></div>
+          </div>
         </a>
-        <a class="project-card" href="https://wipicut.com/en" target="_blank" rel="noopener noreferrer">
-          <img class="project-image" src="../public/img/works/wipicut.png" alt="Capture du site Wipicut">
-          <h3>Wipicut</h3>
-          <p>Application desktop d’analyse vidéo sportive utilisable hors ligne, avec synchronisation SQLite et serveur Node.js local.</p>
-          <div class="tech-list"><span>Electron</span><span>Laravel</span><span>Vue.js</span><span>SQLite</span></div>
+        <a class="project-card" href="https://cooperative.109.123.249.69.sslip.io" target="_blank" rel="noopener noreferrer">
+          <img class="project-image" src="../public/img/works/dia.png" alt="Capture du site DIA Taxibrousse">
+          <div>
+            <h3>DIA Taxibrousse</h3>
+            <p>Réservation de taxi-brousse à Madagascar : sièges en temps réel, paiement mobile et billet instantané.</p>
+            <div class="tech-list"><span>Réservation</span><span>Paiement mobile</span></div>
+          </div>
+        </a>
+        <a class="project-card" href="https://play.google.com/store/apps/details?id=com.mobileOlona.MonApp" target="_blank" rel="noopener noreferrer">
+          <img class="project-image" src="../public/img/works/olona.png" alt="Capture de l’application Olona Talents">
+          <div>
+            <h3>Olona Talents</h3>
+            <p>Application mobile de mise en relation entre talents et recruteurs : profils, offres urgentes et candidatures.</p>
+            <div class="tech-list"><span>Application mobile</span><span>Android</span></div>
+          </div>
         </a>
       </section>
 
