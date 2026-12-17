@@ -55,8 +55,8 @@ const closeMenu = () => {
         </ul>
         <label class="sr-only" for="language-select">{{ messages.language }}</label>
         <select id="language-select" v-model="language" class="language-select">
-          <option value="EN">EN</option>
           <option value="FR">FR</option>
+          <option value="EN">EN</option>
         </select>
       </nav>
     </div>

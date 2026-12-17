@@ -1,10 +1,8 @@
 import { translations, type Language } from "~/data/translations";
 
 export function useLanguage() {
-  const language = useCookie<Language>("portfolio-language", {
-    default: () => "FR",
-    sameSite: "lax",
-  });
+  // Not persisted: every visit or reload starts in French.
+  const language = useState<Language>("portfolio-language", () => "FR");
   const messages = computed(() =>
     translations[language.value === "EN" ? "EN" : "FR"]
   );
