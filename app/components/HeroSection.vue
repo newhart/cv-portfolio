@@ -36,7 +36,7 @@ const { messages } = useLanguage();
         <NuxtImg
           class="hero__photo"
           src="/img/bg-left.png"
-          alt="Illustration du profil"
+          :alt="messages.hero.imageAlt"
           width="457"
           height="386"
           format="webp"

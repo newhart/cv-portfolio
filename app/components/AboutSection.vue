@@ -7,8 +7,8 @@ const { messages } = useLanguage();
   <section id="about-me" class="about section">
     <div class="container about__inner">
       <header class="about__heading" v-reveal>
-        <p class="about__eyebrow"><span>/</span>{{ messages.about.eyebrow }}</p>
-        <h2>{{ portfolio.location }}</h2>
+        <h1 class="about__eyebrow"><span>/</span>{{ messages.about.eyebrow }}</h1>
+        <p class="about__location">{{ portfolio.location }}</p>
       </header>
 
       <div class="about__intro">
@@ -20,7 +20,7 @@ const { messages } = useLanguage();
         <figure class="about__portrait" v-reveal="1">
           <NuxtImg
             src="/img/about.png"
-            :alt="messages.hero.imageAlt"
+            :alt="messages.about.imageAlt"
             width="333"
             height="508"
             format="webp"
@@ -165,7 +165,7 @@ const { messages } = useLanguage();
   color: var(--color-primary);
 }
 
-.about__heading h2 {
+.about__location {
   margin-top: 0.45rem;
   color: var(--color-text-muted);
   font-family: var(--font-mono);
@@ -331,7 +331,7 @@ const { messages } = useLanguage();
     font-size: 1.2rem;
   }
 
-  .about__heading h2 {
+  .about__location {
     font-size: 0.85rem;
   }
 

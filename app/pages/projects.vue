@@ -1,9 +1,5 @@
 <script setup lang="ts">
-const { messages } = useLanguage();
-useSeoMeta({
-  title: () => messages.value.pages.projectsTitle,
-  description: () => messages.value.pages.projectsDescription,
-});
+usePageSeo("projects");
 </script>
 
 <template>

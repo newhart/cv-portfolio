@@ -22,7 +22,7 @@ export const translations = {
       projectsLink: "Voir mes projets",
       downloadCv: "Télécharger mon CV",
       status: "En poste chez BIGDEV depuis octobre 2022",
-      imageAlt: "Illustration décorative du profil",
+      imageAlt: "Haritiana Randriamampionona, développeur full-stack senior à Antananarivo",
     },
     works: {
       eyebrow: "// projets",
@@ -30,6 +30,7 @@ export const translations = {
     },
     about: {
       eyebrow: "à-propos",
+      imageAlt: "Portrait de Haritiana Randriamampionona, développeur full-stack",
       lead: "Je suis",
       role: "développeur full-stack senior basé à",
       intro:
@@ -154,7 +155,7 @@ export const translations = {
       projectsLink: "View my projects",
       downloadCv: "Download my CV",
       status: "At BIGDEV since October 2022",
-      imageAlt: "Decorative profile illustration",
+      imageAlt: "Haritiana Randriamampionona, senior full-stack developer in Antananarivo",
     },
     works: {
       eyebrow: "// projects",
@@ -162,6 +163,7 @@ export const translations = {
     },
     about: {
       eyebrow: "about-me",
+      imageAlt: "Portrait of Haritiana Randriamampionona, full-stack developer",
       lead: "I’m",
       role: "a senior full-stack developer based in",
       intro:
